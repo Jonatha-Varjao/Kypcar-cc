@@ -1,0 +1,60 @@
+
+Copiar
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.pyo
+ 
+# uv
+.venv/
+.python-version
+
+ 
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+ 
+# Environment variables
+.env
+.env.*
+!.env.example
+ 
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+ 
+# mypy / ruff / pyright
+.mypy_cache/
+.ruff_cache/
+.pyright/
+ 
+# Alembic (manter as migrations, ignorar apenas cache)
+alembic/__pycache__/
+ 
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+ 
+# Docker
+.dockerignore
+ 
+# Logs
+*.log
+logs/
+ 
+# ngrok
+ngrok.yml
+.ngrok/
