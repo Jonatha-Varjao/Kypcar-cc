@@ -28,6 +28,17 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  whcli:
+    image: webhooksite/cli
+    command: >
+      whcli forward
+      --token=${WEBHOOK_SITE_TOKEN}
+      --target=http://app:8000/webhook
+    env_file: .env
+    depends_on:
+      app:
+        condition: service_started
+
   postgres:
     image: postgres:16-alpine
     environment:
