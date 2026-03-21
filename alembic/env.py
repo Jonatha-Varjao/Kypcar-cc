@@ -5,9 +5,11 @@ from alembic import context
 
 config = context.config
 
+from app.core.config import settings
 from app.db.session import Base
 import app.models  # noqa: F401 — registra todos os modelos no Base.metadata
 
+config.set_main_option("sqlalchemy.url", settings.sync_database_url)
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
