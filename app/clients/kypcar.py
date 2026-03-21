@@ -63,9 +63,11 @@ class KypcarClient:
         retry=retry_if_exception(_is_retryable),
         reraise=True,
     )
-    async def _request(self, method: str, path: str, **kwargs) -> httpx.Response:
+    async def _request(
+        self, method: str, path: str, *, with_auth: bool = True, **kwargs
+    ) -> httpx.Response:
         resp = await self._client.request(
-            method, path, headers=self._headers(), **kwargs
+            method, path, headers=self._headers() if with_auth else {}, **kwargs
         )
         if _should_retry_response(resp):
             logger.warning(
@@ -80,16 +82,22 @@ class KypcarClient:
     # ── Auth ────────────────────────────────────────────────
 
     async def login(self, email: str, password: str) -> dict:
-        resp = await self._client.post(
-            "/auth/login", json={"email": email, "password": password}
+        resp = await self._request(
+            "POST",
+            "/auth/login",
+            with_auth=False,
+            json={"email": email, "password": password},
         )
         if resp.status_code != 200:
             raise AuthenticationError(resp.status_code, resp.text)
         return resp.json()
 
     async def refresh_token(self, refresh_token: str) -> dict:
-        resp = await self._client.post(
-            "/auth/refresh", json={"refresh_token": refresh_token}
+        resp = await self._request(
+            "POST",
+            "/auth/refresh",
+            with_auth=False,
+            json={"refresh_token": refresh_token},
         )
         if resp.status_code != 200:
             raise AuthenticationError(resp.status_code, resp.text)
